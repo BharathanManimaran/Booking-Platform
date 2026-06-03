@@ -1,0 +1,264 @@
+{
+  "info": {
+    "_postman_id": "02919142-87ea-47ac-b767-73e88f423ef7",
+    "name": "Global Class Booking System",
+    "description": "Production testing suite for the live-learning backend platform. Validates global timezone translations, teacher setups, parent bookings, and calendar overlap lock mechanisms.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48634140",
+    "_collection_link": "https://go.postman.co/collection/48634140-02919142-87ea-47ac-b767-73e88f423ef7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1.Create Offering",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": \"offering-sat-batch\",\r\n    \"courseId\": \"course-python-101\",\r\n    \"teacherId\": \"teacher-alice\",\r\n    \"title\": \"Minecraft Coding - Saturday Batch\",\r\n    \"capacity\": 2,\r\n    \"bookedCount\": 0\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/teachers/offerings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "teachers",
+            "offerings"
+          ]
+        },
+        "description": "Registers a new course section batch into the MySQL inventory with specific registration limit constraints."
+      },
+      "response": []
+    },
+    {
+      "name": "2.Add Sessions to Offering",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\r\n    {\r\n        \"startTimeIso\": \"2026-06-06T18:00:00+05:30\",\r\n        \"endTimeIso\": \"2026-06-06T19:00:00+05:30\"\r\n    }\r\n]\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/teachers/offerings/offering-sat-batch/sessions?teacherId=teacher-alice",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "teachers",
+            "offerings",
+            "offering-sat-batch",
+            "sessions"
+          ],
+          "query": [
+            {
+              "key": "teacherId",
+              "value": "teacher-alice"
+            }
+          ]
+        },
+        "description": "Pushes timestamp records containing ISO timezone offsets into the database. System internally normalizes these parameters into UTC timelines."
+      },
+      "response": []
+    },
+    {
+      "name": "3.View Sessions in Local Timezone",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/parents/offerings/offering-sat-batch/sessions?timezoneId=America/New_York",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "parents",
+            "offerings",
+            "offering-sat-batch",
+            "sessions"
+          ],
+          "query": [
+            {
+              "key": "timezoneId",
+              "value": "America/New_York"
+            }
+          ]
+        },
+        "description": "Dynamically reads absolute database logs and maps them outputting exact regional timestamps custom to the user's localized time zone criteria."
+      },
+      "response": []
+    },
+    {
+      "name": "5.& 6 Book Offering",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/parents/parent-bob/bookings/offering-sat-batch",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "parents",
+            "parent-bob",
+            "bookings",
+            "offering-sat-batch"
+          ]
+        },
+        "description": "Processes a live checkout execution block. Evaluates seat limit limits using database locks and evaluates calendar overlap matrices for conflicts."
+      },
+      "response": []
+    },
+    {
+      "name": "4.offerings available",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/parents/offerings/available?timezoneId=America/New_York",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "parents",
+            "offerings",
+            "available"
+          ],
+          "query": [
+            {
+              "key": "timezoneId",
+              "value": "America/New_York"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9.overlapping",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/parents/parent-bob/bookings/offering-roblox-clash",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "parents",
+            "parent-bob",
+            "bookings",
+            "offering-roblox-clash"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7.offerings",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": \"offering-roblox-clash\",\r\n    \"courseId\": \"course-python-101\",\r\n    \"teacherId\": \"teacher-charlie\",\r\n    \"title\": \"Roblox Coding - Overlapping Batch\",\r\n    \"capacity\": 2,\r\n    \"bookedCount\": 0\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/teachers/offerings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "teachers",
+            "offerings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8.offering-roblox-clash/sessions",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\r\n    {\r\n        \"startTimeIso\": \"2026-06-06T18:30:00+05:30\",\r\n        \"endTimeIso\": \"2026-06-06T19:30:00+05:30\"\r\n    }\r\n]\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/teachers/offerings/offering-roblox-clash/sessions?teacherId=teacher-charlie",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "teachers",
+            "offerings",
+            "offering-roblox-clash",
+            "sessions"
+          ],
+          "query": [
+            {
+              "key": "teacherId",
+              "value": "teacher-charlie"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

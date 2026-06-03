@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Service 1: A completely isolated, fresh MySQL database container
+  mysqldb:
+    image: mysql:8.0
+    container_name: mysqldb
+    restart: always
+    environment:
+      MYSQL_DATABASE: booking_db
+      MYSQL_ROOT_PASSWORD: password
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p", "password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Service 2: Your custom Spring Boot API application container
+  backend-api:
+    build: .
+    container_name: backend-api
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      # Instructs Spring Boot to find the database under the 'mysqldb' network name
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysqldb:3306/booking_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_FLYWAY_ENABLED=true
+    depends_on:
+      mysqldb:
+        condition: service_healthy
